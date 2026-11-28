@@ -1,4 +1,4 @@
-import { PRIORITIES, STATUSES } from "@/board/types";
+import { PRIORITIES, STATUSES, STATUS_LABELS } from "@/board/types";
 
 describe("board vocabulary", () => {
   it("lists the three columns in board order", () => {
@@ -7,5 +7,9 @@ describe("board vocabulary", () => {
 
   it("lists the three priorities from low to high", () => {
     expect(PRIORITIES).toEqual(["low", "medium", "high"]);
+  });
+
+  it("has a label for every column", () => {
+    expect(Object.keys(STATUS_LABELS)).toEqual([...STATUSES]);
   });
 });

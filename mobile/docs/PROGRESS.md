@@ -16,6 +16,14 @@ Newest first.
 
 ## Log
 
+### Phase 1: API layer
+
+- Ported the web app's typed `Api` interface, HTTP adapter, demo (mock) adapter, board logic, reducer and the shared contract suite to mobile (details in [phases/phase-1.md](phases/phase-1.md)). Differences: async `hasSession` and async stores (D7), SQLite key-value storage for demo data (D8).
+- **Result worth noting:** the shared contract passes against the real Laravel API through the mobile HTTP adapter (12 of 12), locally and in a new CI job (D9). The API's 36 tests still pass.
+- Small API change: configurable login throttle (`AUTH_RATE_LIMIT`, default unchanged at 10).
+- **Verified:** 37 Jest tests, format, lint, type-check; live contract 12/12; API tests 36/36.
+- **Next:** Phase 2 (server settings, sign in and register, projects).
+
 ### Phase 0: Foundation
 
 - Added `mobile/` with Expo SDK 58, TypeScript (strict) and Expo Router; renamed to TaskFlow Mobile (`com.saadalikhan.taskflowmobile`); removed the template demo screens.
