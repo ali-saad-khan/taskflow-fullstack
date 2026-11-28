@@ -25,3 +25,15 @@ Short records of choices, newest last.
 ## D6: Accessible move controls before drag and drop
 
 **Why:** a "Move to" sheet and up/down buttons work with screen readers and are simple to test; long-press drag is a later stretch goal.
+
+## D7: `hasSession` is async on mobile
+
+**Why:** the web `Api` reads `localStorage` synchronously. Phone secure storage is asynchronous, so the mobile interface returns a promise. Everything else in the interface is identical, so the shared contract still applies.
+
+## D8: Demo data in SQLite through `expo-sqlite/kv-store`
+
+**Why:** the demo backend needs durable key-value storage that works the same on a phone and in tests. The Expo SQLite key-value store is a drop-in for AsyncStorage and already ships with `expo-sqlite`, which Phase 4 needs anyway. Tests use an in-memory store behind the same `KeyValueStore` interface.
+
+## D9: Prove the HTTP adapter against the real API, in CI
+
+**Why:** the web README admits its HTTP adapter was never tested against a live server. The mobile job starts Laravel on SQLite and runs the shared contract through the real adapter, so a drift between the API and the client fails CI. **Trade-off:** one extra CI job (about a minute). The API's login throttle is configurable (`AUTH_RATE_LIMIT`, default 10) only so that this run is not rate limited.

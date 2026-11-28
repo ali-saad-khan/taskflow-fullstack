@@ -62,3 +62,39 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test -- --ci
+
+  mobile-live-contract:
+    # Runs the shared API contract through the mobile HTTP adapter against a real Laravel server.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, pdo_sqlite, sqlite3
+          coverage: none
+      - name: Start the Laravel API
+        working-directory: api
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          cp .env.example .env && php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate:fresh --seed --force
+          AUTH_RATE_LIMIT=1000 nohup php artisan serve --host=127.0.0.1 --port=8000 > ../api-serve.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -s http://127.0.0.1:8000/api/v1/auth/me -H 'Accept: application/json' | grep -q Unauthenticated && exit 0
+            sleep 1
+          done
+          cat ../api-serve.log
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Run the contract against the live API
+        working-directory: mobile
+        run: |
+          npm ci
+          LIVE_API_URL=http://127.0.0.1:8000/api/v1 npm run test:live
+

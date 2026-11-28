@@ -32,3 +32,17 @@ The same checks run in GitHub Actions (job `mobile`).
 ## Adding dependencies
 
 Use `npx expo install <package>` so Expo picks versions compatible with the installed SDK. Before using an Expo API, read the docs for the installed SDK (58): https://docs.expo.dev/versions/v58.0.0/
+
+## Run the contract against a real API (optional)
+
+```bash
+cd ../api
+composer install && cp .env.example .env && php artisan key:generate
+touch database/database.sqlite && php artisan migrate:fresh --seed
+AUTH_RATE_LIMIT=1000 php artisan serve --port=8000      # needs the pdo_sqlite PHP extension
+
+cd ../mobile
+LIVE_API_URL=http://127.0.0.1:8000/api/v1 npm run test:live
+```
+
+Use a fresh database each time (`migrate:fresh --seed`): the contract registers users. CI does exactly this in the `mobile-live-contract` job.
