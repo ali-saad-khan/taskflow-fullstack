@@ -22,4 +22,5 @@ Newest first.
 - Jest (`jest-expo`), ESLint (`eslint-config-expo`), Prettier and `.nvmrc` (Node 22), plus a `mobile` job in the repo's GitHub Actions workflow.
 - First shared vocabulary (`src/board/types.ts`) with a test, a placeholder home screen, and generated icons (three Kanban columns, `scripts/generate-icons.py`).
 - Wrote the plan and decisions.
+- **Found and fixed:** the repository's `api` CI job had never run. Its first run failed twice: the locked Symfony 8 packages need PHP 8.4 (CI used 8.3), and PHPUnit's `tests/Unit` directory was not tracked in git because it was empty. Both fixed; all three jobs (`api`, `web`, `mobile`) are green. Note for later: `composer.json` says PHP `^8.2` but the lock file effectively needs 8.4.
 - **Next:** Phase 1 (API layer: types, adapters, contract suite, board logic).
