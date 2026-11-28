@@ -8,6 +8,7 @@ A project and task management app (Kanban boards) built as a small full stack mo
 taskflow-fullstack/
   api/   Laravel 12 + Sanctum, SQLite, PHPUnit feature tests
   web/   React 19, TypeScript (strict), Vite, Tailwind CSS v4, Vitest
+  mobile/ React Native (Expo SDK 58), TypeScript, Jest (in progress, see mobile/docs/PLAN.md)
 ```
 
 ## Architecture
