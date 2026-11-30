@@ -37,3 +37,11 @@ Short records of choices, newest last.
 ## D9: Prove the HTTP adapter against the real API, in CI
 
 **Why:** the web README admits its HTTP adapter was never tested against a live server. The mobile job starts Laravel on SQLite and runs the shared contract through the real adapter, so a drift between the API and the client fails CI. **Trade-off:** one extra CI job (about a minute). The API's login throttle is configurable (`AUTH_RATE_LIMIT`, default 10) only so that this run is not rate limited.
+
+## D10: Allow cleartext HTTP on Android
+
+**Why:** Server mode is meant for a developer's own Laravel instance, usually `http://192.168.x.x` or `10.0.2.2` with no certificate. `usesCleartextTraffic` is enabled through `expo-build-properties`. **Trade-off:** the app can talk plain HTTP when the user types an `http://` URL; the Connect screen warns when the address is not HTTPS, and the demo mode never touches the network.
+
+## D11: Screens receive the API through a `withApi` wrapper
+
+**Why:** after "Change server" the API object is briefly null while screens are still mounted. Instead of null checks in every screen, `withApi(Screen)` renders nothing until a backend exists, so each screen can assume a non-null `api`.
