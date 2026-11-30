@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.saadalikhan.taskflowmobile"
+      "package": "com.saadalikhan.taskflowmobile",
+      "versionCode": 1
     },
     "web": {
       "output": "server",
@@ -37,7 +38,14 @@
       ],
       "expo-secure-store",
       "expo-sqlite",
-      "expo-build-properties"
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false,

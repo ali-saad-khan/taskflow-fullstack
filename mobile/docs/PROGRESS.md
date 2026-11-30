@@ -10,11 +10,19 @@ Newest first.
 | 1 API layer            | Merged              |
 | 2 Session and projects | Merged              |
 | 3 Board                | Merged              |
-| 4 Offline              | In review (PR open) |
-| 5 Polish and release   | Not started         |
+| 4 Offline              | Merged              |
+| 5 Polish and release   | In review (PR open) |
 | 6 Optional             | Not started         |
 
 ## Log
+
+### Phase 5: Polish and release
+
+- Built a **signed release APK** locally (own TaskFlow keystore kept outside the repo, 13 minute build, arm64 + x86_64, 60 MB). Verified with `apksigner` and installed on an emulator: it starts standalone and demo mode works.
+- **Found and fixed before release:** the cleartext-HTTP setting was not actually applied (the plugin had no options and Expo Go hid it), so server mode would have failed on `http://` in the built app. Now in the manifest.
+- Undo window 5 to 8 seconds; `versionCode` set; README with screenshots from the release build, case study, release guide.
+- Dark mode follows the system theme (not verified on screen in this phase). Not done: manual theme toggle, date picker, iOS, drag and drop.
+- **Next:** publish a GitHub Release (needs the owner's go-ahead), update portfolio, LinkedIn and CV.
 
 ### Phase 4: Offline
 
@@ -26,7 +34,7 @@ Newest first.
 
 ### Phase 3: Board
 
-- Project screen is now a board: tabs for To do / In progress / Done with counts, task cards (priority, due date with overdue/today), create and edit form, delete with a 5 second Undo, and three ways to reorder without dragging: Up, Down and a "Move to…" sheet (D12).
+- Project screen is now a board: tabs for To do / In progress / Done with counts, task cards (priority, due date with overdue/today), create and edit form, delete with a 8 second Undo, and three ways to reorder without dragging: Up, Down and a "Move to…" sheet (D12).
 - Moves are optimistic and use the existing `applyMove`/reducer; on a server error the board is restored from a snapshot, a message is shown and the board reloads.
 - **Verified on the emulator (demo mode):** reorder, move across columns, delete and undo, create, edit form pre-fill. **Found and fixed:** the board did not refresh after the task form closed (now reloads on focus).
 - **Not yet verified:** the same flows against the real Laravel API on the emulator (the shared contract covers the task endpoints in CI).
