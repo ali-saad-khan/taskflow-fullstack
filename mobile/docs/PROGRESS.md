@@ -6,15 +6,23 @@ Newest first.
 
 | Phase                  | State               |
 | ---------------------- | ------------------- |
-| 0 Foundation           | In review (PR open) |
-| 1 API layer            | Not started         |
-| 2 Session and projects | Not started         |
+| 0 Foundation           | Merged              |
+| 1 API layer            | Merged              |
+| 2 Session and projects | In review (PR open) |
 | 3 Board                | Not started         |
 | 4 Offline              | Not started         |
 | 5 Polish and release   | Not started         |
 | 6 Optional             | Not started         |
 
 ## Log
+
+### Phase 2: Session and projects
+
+- Connect screen (demo or your own server, with a connection test), sign in, register, sign out, and project list/create/edit/delete. Session state is a small reducer; the token lives in secure storage; a 401 signs the user out (details in [phases/phase-2.md](phases/phase-2.md)).
+- **Verified on an Android emulator** against the real Laravel API: connect, test connection, sign in, list seeded projects, create a project (it appears on the server). Demo mode and "Change server" were also checked after fixing a render error (D11).
+- **Found and fixed:** screens could render with no backend selected after "Change server"; the `withApi` wrapper now guards that.
+- **Verified:** 53 Jest tests, format, lint, type-check.
+- **Next:** Phase 3 (board).
 
 ### Phase 1: API layer
 

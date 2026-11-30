@@ -36,10 +36,11 @@
         }
       ],
       "expo-secure-store",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-build-properties"
     ],
     "experiments": {
-      "typedRoutes": true,
+      "typedRoutes": false,
       "reactCompiler": true
     },
     "description": "Mobile client for the TaskFlow Kanban API: boards, tasks, offline queue and a built-in demo mode."
