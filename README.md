@@ -2,13 +2,15 @@
 
 A project and task management app (Kanban boards) built as a small full stack monorepo: a **Laravel 12** JSON API and a **React 19 + TypeScript** single page app.
 
+> **Android app:** download the signed APK from the [latest mobile release](https://github.com/ali-saad-khan/taskflow-fullstack/releases/tag/mobile-v1.0.0) and tap *Start the demo* (no server needed), or point it at your own API. Details in [mobile/README.md](mobile/README.md).
+
 > **Live demo note:** the hosted demo runs the web app with the **mock adapter**: an in-browser, localStorage-backed implementation of the API contract. It does **not** talk to a Laravel server. Everything you do stays in your own browser. The Laravel API in `api/` is real and tested, but it is not deployed anywhere as part of the demo.
 
 ```
 taskflow-fullstack/
   api/   Laravel 12 + Sanctum, SQLite, PHPUnit feature tests
   web/   React 19, TypeScript (strict), Vite, Tailwind CSS v4, Vitest
-  mobile/ React Native (Expo SDK 58), TypeScript, Jest (in progress, see mobile/docs/PLAN.md)
+  mobile/ React Native (Expo SDK 58), TypeScript, Jest, offline write queue. Signed APK in Releases
 ```
 
 ## Architecture
