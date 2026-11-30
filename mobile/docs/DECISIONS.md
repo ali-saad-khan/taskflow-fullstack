@@ -45,3 +45,7 @@ Short records of choices, newest last.
 ## D11: Screens receive the API through a `withApi` wrapper
 
 **Why:** after "Change server" the API object is briefly null while screens are still mounted. Instead of null checks in every screen, `withApi(Screen)` renders nothing until a backend exists, so each screen can assume a non-null `api`.
+
+## D12: One column at a time, buttons instead of drag
+
+**Why:** three columns do not fit a phone width, so a tab bar shows one column and its count. Reordering uses Up/Down buttons and a "Move to…" dialog: 44 dp targets, labelled for screen readers, easy to test. Drag and drop stays a Phase 6 option. **Trade-off:** more taps than dragging.

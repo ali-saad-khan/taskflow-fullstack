@@ -64,6 +64,7 @@ function Shell() {
         />
         <Stack.Screen name="projects/form" options={{ title: "Project", presentation: "modal" }} />
         <Stack.Screen name="projects/[id]" options={{ title: "Board" }} />
+        <Stack.Screen name="tasks/form" options={{ title: "Task", presentation: "modal" }} />
       </Stack>
     </>
   );
