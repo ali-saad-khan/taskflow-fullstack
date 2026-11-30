@@ -13,7 +13,11 @@ describe("createApi", () => {
     const fetchImpl = jest.fn().mockResolvedValue(new Response(JSON.stringify({ data: [] })));
     const api = createApi(
       { mode: "server", baseUrl: "http://192.168.1.10:8000/api/v1" },
-      { tokens: createMemoryTokenStore("t"), fetchImpl: fetchImpl as unknown as typeof fetch },
+      {
+        tokens: createMemoryTokenStore("t"),
+        storage: createMemoryKeyValueStore(),
+        fetchImpl: fetchImpl as unknown as typeof fetch,
+      },
     );
     expect(api.mode).toBe("http");
     await api.projects.list();

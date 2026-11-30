@@ -118,6 +118,7 @@ export function AppProvider({ children, store: storeProp, makeApi = createApi }:
         } catch {
           /* the token is cleared locally even if the server could not be told */
         }
+        await api?.offline?.clear();
         await saveCachedUser(store, null);
         dispatch({ type: "signed_out" });
       },
@@ -127,6 +128,7 @@ export function AppProvider({ children, store: storeProp, makeApi = createApi }:
         } catch {
           /* ignore */
         }
+        await api?.offline?.clear();
         await saveCachedUser(store, null);
         await saveConfig(store, null);
         setApi(null);

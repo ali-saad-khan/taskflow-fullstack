@@ -106,7 +106,51 @@ export function Banner({
   );
 }
 
+/** Shown while the server is unreachable or changes are waiting to be sent. */
+export function OfflineBanner({
+  online,
+  pending,
+  dropped,
+  onSync,
+}: {
+  online: boolean;
+  pending: number;
+  dropped: number;
+  onSync(): void;
+}) {
+  const theme = useTheme();
+  if (online && pending === 0 && dropped === 0) return null;
+  const parts: string[] = [];
+  if (!online) parts.push("You are offline. Showing saved data.");
+  if (pending > 0) parts.push(`${pending} change${pending === 1 ? "" : "s"} waiting to sync.`);
+  if (online && dropped > 0) {
+    parts.push(`${dropped} change${dropped === 1 ? " was" : "s were"} rejected by the server.`);
+  }
+  return (
+    <View
+      accessibilityLiveRegion="polite"
+      style={[
+        styles.banner,
+        {
+          borderColor: theme.subtext,
+          backgroundColor: theme.card,
+          marginHorizontal: 12,
+          marginBottom: 8,
+        },
+      ]}
+    >
+      <Text>{parts.join(" ")}</Text>
+      {pending > 0 ? (
+        <Pressable accessibilityRole="button" onPress={onSync} style={styles.syncLink}>
+          <Text style={{ color: theme.primary, fontWeight: "700" }}>Sync now</Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  syncLink: { minHeight: 44, justifyContent: "center" },
   button: {
     minHeight: 48,
     borderRadius: 12,

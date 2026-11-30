@@ -49,3 +49,7 @@ Short records of choices, newest last.
 ## D12: One column at a time, buttons instead of drag
 
 **Why:** three columns do not fit a phone width, so a tab bar shows one column and its count. Reordering uses Up/Down buttons and a "Move to…" dialog: 44 dp targets, labelled for screen readers, easy to test. Drag and drop stays a Phase 6 option. **Trade-off:** more taps than dragging.
+
+## D13: Offline as a wrapper around the API, with a replay queue
+
+**Why:** the screens only know the `Api` interface, so the cache and queue live in one decorator and the board code did not change. Only task writes are queued (the common, low-conflict case); project changes and sign in need the network. **Trade-offs:** signing out or changing server discards unsent changes; a task edited on two devices follows last-write-wins; a change to a task someone deleted is dropped (server wins) and the user sees a count of rejected changes.

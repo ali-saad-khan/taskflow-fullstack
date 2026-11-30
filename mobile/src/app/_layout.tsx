@@ -3,6 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
 
+import { useAutoSync } from "@/hooks/use-sync";
 import { AppProvider, useApp } from "@/state/app";
 import { useTheme } from "@/ui/theme";
 
@@ -28,6 +29,7 @@ function Shell() {
   const theme = useTheme();
   const { session } = useApp();
   useSessionRedirect();
+  useAutoSync();
 
   if (session.status === "loading") {
     return (

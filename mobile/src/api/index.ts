@@ -1,6 +1,7 @@
 import { createSecureTokenStore, createSqliteKeyValueStore } from "./device-stores";
 import { createHttpAdapter } from "./http";
 import { createMockAdapter } from "./mock";
+import { createOfflineApi } from "@/offline/offline-api";
 import type { KeyValueStore, TokenStore } from "./stores";
 import type { Api } from "./types";
 
@@ -25,9 +26,10 @@ export function createApi(config: ApiConfig, deps: ApiDeps = {}): Api {
   if (config.mode === "demo") {
     return createMockAdapter({ storage: deps.storage ?? createSqliteKeyValueStore() });
   }
-  return createHttpAdapter({
+  const http = createHttpAdapter({
     baseUrl: config.baseUrl,
     tokens: deps.tokens ?? createSecureTokenStore(),
     fetchImpl: deps.fetchImpl,
   });
+  return createOfflineApi(http, { storage: deps.storage ?? createSqliteKeyValueStore() });
 }
