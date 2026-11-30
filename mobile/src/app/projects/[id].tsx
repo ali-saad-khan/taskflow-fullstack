@@ -5,8 +5,9 @@ import { Alert, FlatList, Pressable, StyleSheet, View } from "react-native";
 import { dueState, formatDue, groupByStatus } from "@/board/logic";
 import { STATUSES, STATUS_LABELS, type Task, type TaskStatus } from "@/board/types";
 import { useBoard } from "@/hooks/use-board";
-import { withApi } from "@/state/app";
-import { Banner, Button, Text } from "@/ui/components";
+import { useSyncStatus } from "@/hooks/use-sync";
+import { useApp, withApi } from "@/state/app";
+import { Banner, Button, OfflineBanner, Text } from "@/ui/components";
 import { useTheme } from "@/ui/theme";
 
 function TaskCard({
@@ -17,8 +18,10 @@ function TaskCard({
   onMove,
   onEdit,
   onDelete,
+  waiting,
 }: {
   task: Task;
+  waiting: boolean;
   index: number;
   count: number;
   onStep(direction: -1 | 1): void;
@@ -36,6 +39,7 @@ function TaskCard({
         onPress={onEdit}
       >
         <Text style={styles.cardTitle}>{task.title}</Text>
+        {waiting ? <Text style={{ color: theme.primary }}>Waiting to sync</Text> : null}
         <Text style={{ color: theme.subtext }}>
           {task.priority[0]!.toUpperCase() + task.priority.slice(1)} priority
           {task.due_date
@@ -89,6 +93,8 @@ function BoardScreen() {
   const router = useRouter();
   const theme = useTheme();
   const board = useBoard(projectId);
+  const sync = useSyncStatus();
+  const { api } = useApp();
   const [column, setColumn] = useState<TaskStatus>("todo");
   const groups = groupByStatus(board.tasks);
   const tasks = groups[column];
@@ -136,6 +142,12 @@ function BoardScreen() {
         })}
       </View>
 
+      <OfflineBanner
+        online={sync.online}
+        pending={sync.pending}
+        dropped={sync.dropped}
+        onSync={() => void api?.offline?.flush()}
+      />
       {board.notice ? <Banner tone="error">{board.notice}</Banner> : null}
       {board.phase === "error" ? (
         <View style={styles.pad}>
@@ -157,6 +169,7 @@ function BoardScreen() {
               task={item}
               index={index}
               count={tasks.length}
+              waiting={sync.pendingTaskIds.includes(item.id)}
               onStep={(d) => board.step(item.id, d)}
               onMove={() => askMove(item)}
               onEdit={() => edit(item)}

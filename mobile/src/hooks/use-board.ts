@@ -5,6 +5,7 @@ import type { Api } from "@/api/types";
 import { boardReducer, initialBoardState } from "@/board/reducer";
 import { endPosition, stepPosition } from "@/board/moves";
 import type { Task, TaskStatus } from "@/board/types";
+import { useSyncStatus } from "@/hooks/use-sync";
 import { useApi, useApp } from "@/state/app";
 import { toFormError } from "@/ui/errors";
 
@@ -14,6 +15,7 @@ const UNDO_MS = 5000;
 export function useBoard(projectId: number) {
   const api: Api = useApi();
   const { guard } = useApp();
+  const { syncRuns } = useSyncStatus();
   const [state, dispatch] = useReducer(boardReducer, initialBoardState);
   const [notice, setNotice] = useState<string | null>(null);
   const [undo, setUndo] = useState<Task | null>(null);
@@ -52,6 +54,11 @@ export function useBoard(projectId: number) {
       void load();
     }, [load]),
   );
+
+  // A sync pass finished: show the server's version.
+  useEffect(() => {
+    if (syncRuns > 0) void load();
+  }, [syncRuns, load]);
 
   // Flush a pending delete when leaving the screen.
   useEffect(() => {

@@ -9,12 +9,20 @@ Newest first.
 | 0 Foundation           | Merged              |
 | 1 API layer            | Merged              |
 | 2 Session and projects | Merged              |
-| 3 Board                | In review (PR open) |
-| 4 Offline              | Not started         |
+| 3 Board                | Merged              |
+| 4 Offline              | In review (PR open) |
 | 5 Polish and release   | Not started         |
 | 6 Optional             | Not started         |
 
 ## Log
+
+### Phase 4: Offline
+
+- Server mode now wraps the HTTP adapter in an offline layer (`src/offline/offline-api.ts`): reads fall back to a cache of projects and tasks; task create, update, move and delete are applied locally and queued when the server is unreachable, then replayed in order (D13). An "offline" banner, a "Waiting to sync" badge on affected tasks, a "Sync now" link, and automatic retries (on app foreground and every 20 seconds).
+- Conflict rules: replay keeps the order the changes were made (last write wins); a change the server rejects (404, 403, 422...) is dropped and counted so the server's version wins; 5xx, 408, 429 and network errors keep the change queued. Project changes and sign in still need the network.
+- **Found and fixed:** a server error (HTTP 500) was first treated as a rejection and dropped the queued changes; 5xx now keeps them.
+- **Verified:** 10 new unit tests (cache fallback, queue, ordering, temp ids, 5xx, rejection, restart persistence). On the emulator against the real API: with the API stopped the banner, badges, local reorder and local create all worked. **Not verified on the emulator:** the replay after the API came back, because the laptop's PHP update removed its SQLite driver and the local API could not be restarted (CI's live contract still passes). Replay is covered by unit tests.
+- **Next:** Phase 5 (polish and release).
 
 ### Phase 3: Board
 

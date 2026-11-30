@@ -4,7 +4,8 @@ import { Alert, FlatList, Pressable, RefreshControl, StyleSheet, View } from "re
 import type { Project } from "@/board/types";
 import { useProjects } from "@/hooks/use-projects";
 import { useApi, useApp, withApi } from "@/state/app";
-import { Banner, Button, Text } from "@/ui/components";
+import { useSyncStatus } from "@/hooks/use-sync";
+import { Banner, Button, OfflineBanner, Text } from "@/ui/components";
 import { toFormError } from "@/ui/errors";
 import { useTheme } from "@/ui/theme";
 
@@ -13,6 +14,7 @@ function ProjectsScreen() {
   const theme = useTheme();
   const api = useApi();
   const { session, signOut, disconnect, guard } = useApp();
+  const sync = useSyncStatus();
   const { phase, projects, error, refreshing, reload, retry } = useProjects();
 
   const remove = (project: Project) => {
@@ -81,7 +83,17 @@ function ProjectsScreen() {
         keyExtractor={(p) => String(p.id)}
         contentContainerStyle={styles.list}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void reload()} />}
-        ListHeaderComponent={error ? <Banner tone="error">{error}</Banner> : undefined}
+        ListHeaderComponent={
+          <>
+            <OfflineBanner
+              online={sync.online}
+              pending={sync.pending}
+              dropped={sync.dropped}
+              onSync={() => void api.offline?.flush()}
+            />
+            {error ? <Banner tone="error">{error}</Banner> : null}
+          </>
+        }
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyTitle}>No projects yet</Text>

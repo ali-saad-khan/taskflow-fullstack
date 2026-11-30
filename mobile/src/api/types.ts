@@ -33,6 +33,29 @@ export interface AuthResult {
   user: User;
 }
 
+/** Snapshot of the offline layer, for banners and "waiting to sync" badges. */
+export interface SyncStatus {
+  /** False after the last request failed to reach the server. */
+  online: boolean;
+  /** Number of queued changes not yet sent. */
+  pending: number;
+  /** Ids (negative for tasks created offline) of tasks with unsent changes. */
+  pendingTaskIds: number[];
+  /** Increments every time a sync pass finishes, so screens know to reload. */
+  syncRuns: number;
+  /** Changes the server rejected during the last sync (the server's version won). */
+  dropped: number;
+}
+
+export interface OfflineControl {
+  status(): SyncStatus;
+  subscribe(listener: () => void): () => void;
+  /** Send queued changes in order. Stops quietly if the server is still unreachable. */
+  flush(): Promise<void>;
+  /** Forget cached data and queued changes (sign out, change server). */
+  clear(): Promise<void>;
+}
+
 /**
  * The only surface the UI talks to. Implemented by the http adapter (real Laravel API) and the
  * mock adapter (demo mode). Same as the web app's interface except `hasSession` is async, because
@@ -40,6 +63,8 @@ export interface AuthResult {
  */
 export interface Api {
   readonly mode: "http" | "mock";
+  /** Present on the server-mode API only: cached reads and queued task writes. */
+  offline?: OfflineControl;
   auth: {
     register(input: RegisterInput): Promise<AuthResult>;
     login(input: LoginInput): Promise<AuthResult>;
