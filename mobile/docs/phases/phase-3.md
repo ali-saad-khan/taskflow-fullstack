@@ -3,7 +3,7 @@
 ## Built
 
 - `src/board/moves.ts`: pure helpers for step up/down and end-of-column positions (tested).
-- `src/hooks/use-board.ts`: loads on focus, optimistic move with rollback, delete with undo (the server call happens after 5 seconds, or when leaving the screen).
+- `src/hooks/use-board.ts`: loads on focus, optimistic move with rollback, delete with undo (the server call happens after 8 seconds, or when leaving the screen).
 - `src/app/projects/[id].tsx`: the board. `src/app/tasks/form.tsx`: create and edit.
 
 ## Behaviour

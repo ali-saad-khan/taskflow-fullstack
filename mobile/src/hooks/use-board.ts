@@ -9,7 +9,7 @@ import { useSyncStatus } from "@/hooks/use-sync";
 import { useApi, useApp } from "@/state/app";
 import { toFormError } from "@/ui/errors";
 
-const UNDO_MS = 5000;
+const UNDO_MS = 8000;
 
 /** Board state for one project: optimistic moves with rollback, and delete with undo. */
 export function useBoard(projectId: number) {
