@@ -8,13 +8,21 @@ Newest first.
 | ---------------------- | ------------------- |
 | 0 Foundation           | Merged              |
 | 1 API layer            | Merged              |
-| 2 Session and projects | In review (PR open) |
-| 3 Board                | Not started         |
+| 2 Session and projects | Merged              |
+| 3 Board                | In review (PR open) |
 | 4 Offline              | Not started         |
 | 5 Polish and release   | Not started         |
 | 6 Optional             | Not started         |
 
 ## Log
+
+### Phase 3: Board
+
+- Project screen is now a board: tabs for To do / In progress / Done with counts, task cards (priority, due date with overdue/today), create and edit form, delete with a 5 second Undo, and three ways to reorder without dragging: Up, Down and a "Move to…" sheet (D12).
+- Moves are optimistic and use the existing `applyMove`/reducer; on a server error the board is restored from a snapshot, a message is shown and the board reloads.
+- **Verified on the emulator (demo mode):** reorder, move across columns, delete and undo, create, edit form pre-fill. **Found and fixed:** the board did not refresh after the task form closed (now reloads on focus).
+- **Not yet verified:** the same flows against the real Laravel API on the emulator (the shared contract covers the task endpoints in CI).
+- **Next:** Phase 4 (offline cache and queued writes).
 
 ### Phase 2: Session and projects
 
